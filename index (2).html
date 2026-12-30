@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Prosperity Tree</title>
+<style>
+:root{--gold:#ffd778;--gold2:#e9a82e;--navy:#07142b;--red:#a71925;--cream:#fff0ce}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:#061329}
+header{height:auto;min-height:88px;padding:12px 2.2vw;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(90deg,#061329f5,#0a1a35ed);border-bottom:1px solid #d7a94f;position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:clamp(24px,3.2vw,44px);font-style:italic;text-shadow:0 0 14px #e9aa3b88}
+.brand-mark{width:62px;height:62px;border:1px solid #e6b951;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(#5a3b13,#0b1730)}
+.tagline{font-size:15px;color:#f4dba4;margin:3px 0 0}
+nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+button{font:600 15px Georgia;cursor:pointer;border-radius:28px;border:1px solid #eec66f;padding:11px 17px;color:#fff0ca;background:linear-gradient(120deg,#1a2940,#08152a);box-shadow:0 2px 10px #0005}
+button.gold{background:linear-gradient(#ffe28a,#eaa62e);color:#301a08;border-color:#fff0a6}
+button.red{background:linear-gradient(#cf3434,#86131d);color:#fff2d5}
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+main{min-height:calc(100vh - 88px)}
+.page{display:none}.page.active{display:block}
+.home-scene{position:relative;min-height:calc(100vh - 88px);overflow:hidden;background:#06152d}
+.home-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.home-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061329b8 0%,#06132922 28%,#06132905 70%,#0613299c 100%),linear-gradient(0deg,#061329a6,transparent 28%);pointer-events:none}
+.side-panel{position:absolute;z-index:2;top:25%;width:min(22vw,330px);min-width:245px;padding:18px;border:1px solid #e8bc5d;border-radius:17px;background:linear-gradient(145deg,#091a34ed,#101a2fe8);box-shadow:0 0 25px #0009,inset 0 0 16px #d6a44b22}
+.side-panel.left{left:2.3%}.side-panel.right{right:2.3%}
+.side-panel h2{margin:0 0 7px;color:var(--gold);font-size:23px;font-weight:normal}
+.side-panel p{margin:0 0 14px;font-size:14px;line-height:1.4;color:#f2e2c3}
+.field{display:flex;align-items:center;gap:9px;margin:9px 0;background:#27344b;border:1px solid #71809a;border-radius:28px;padding:0 12px}
+.field span{font-size:18px;color:var(--gold)}.field input{border:0;background:transparent;outline:0;color:white;width:100%;min-width:0;padding:12px 0;font:15px Georgia}
+.field input::placeholder{color:#e0d6c7}
+.side-panel button{width:100%;margin-top:8px}
+.bottom-wish{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);width:min(590px,90%);text-align:center;padding:14px 20px;border:2px double #edc05c;border-radius:18px;background:#09152de8;color:#ffe39b;box-shadow:0 0 22px #0008}
+.bottom-wish strong{display:block;font-size:clamp(25px,3vw,40px);font-style:italic}
+.bottom-wish span{font-size:15px;color:#f7e7c8}
+.center-title{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #000;width:40%}
+.center-title h1{font-size:clamp(24px,3.5vw,48px);font-style:italic;color:#ffdc83;margin:0}
+.center-title p{margin:4px 0;color:#fff0d1}
+.form-wrap{max-width:520px;margin:40px auto;padding:26px;border:1px solid #dfb65d;border-radius:18px;background:linear-gradient(145deg,#0b1b36,#101d35);box-shadow:0 12px 40px #0008}
+.form-wrap h1{text-align:center;color:var(--gold);font-size:32px;font-style:italic;font-weight:normal;margin:0 0 8px}
+.form-wrap p{text-align:center;color:#e8d9b8;margin:0 0 20px}
+.form-wrap label,.letter-card label{display:block;color:#ffe0a0;margin:12px 0 6px}
+.form-wrap input,.letter-card input,.letter-card textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #b99a5a;background:#172640;color:white;font:16px Georgia}
+.form-wrap button{width:100%;margin-top:16px}
+.message{margin-top:12px;padding:11px;border-radius:9px;background:#382817;border:1px solid #bb8b3b;color:#ffe5b2}
+.tree-page{max-width:1450px;margin:auto;padding:16px}
+.tree-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tree-top h1{font-weight:normal;font-style:italic;color:var(--gold);margin:0;font-size:clamp(25px,4vw,40px)}
+.tree-stage{height:min(70vw,720px);min-height:440px;position:relative;overflow:hidden;border:1px solid #e1b653;border-radius:16px;background:#07152c;box-shadow:0 10px 40px #0009}
+.tree-stage img{width:100%;height:100%;object-fit:cover;object-position:center}
+.tree-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06132970,transparent 26%,transparent 75%,#06132970);pointer-events:none}
+.tree-name{position:absolute;z-index:2;top:15px;left:50%;transform:translateX(-50%);padding:10px 20px;border:1px solid #e7bb5c;border-radius:25px;background:#07152be8;color:#ffe5a4;font-size:clamp(18px,2.5vw,28px);white-space:nowrap}
+.stats{position:absolute;z-index:2;left:16px;top:18px;padding:14px 17px;border:1px solid #e5bb5d;border-radius:13px;background:#07152beF;line-height:1.8;min-width:185px;color:#ffe4a4}
+.tree-hint{position:absolute;z-index:2;right:16px;top:18px;max-width:230px;text-align:center;padding:13px;border:1px solid #e5bb5d;border-radius:13px;background:#07152bf2;color:#ffe4a4}
+.envelope{position:absolute;z-index:2;width:clamp(24px,3.1vw,42px);height:clamp(31px,4.1vw,54px);padding:0;border:1px solid #ffdc8a;border-radius:4px;background:linear-gradient(145deg,#e63d30,#8b101c);color:#ffe9ad;box-shadow:0 2px 8px #000a;font-size:15px}
+.envelope:before{content:"";position:absolute;left:3px;right:3px;top:2px;height:9px;border-bottom:1px solid #ffd77a;transform:skewY(-24deg)}
+.envelope.used{background:linear-gradient(145deg,#7c2427,#4d1019);opacity:.88}
+.envelope:hover{filter:brightness(1.25);transform:scale(1.12)}
+.overlay{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:16px}
+.letter-card{width:min(100%,560px);padding:24px;border:5px double #bd8c3a;border-radius:14px;background:linear-gradient(135deg,#fff0ce,#e9c78d);color:#4c2118;box-shadow:0 20px 60px #000a}
+.letter-card h2{font-size:28px;color:#8e1c22;font-style:italic;font-weight:normal;margin:0 0 5px}
+.letter-card p{color:#6d422b;margin:0 0 14px}
+.letter-card label{color:#622b1e}.letter-card input,.letter-card textarea{background:#fff9ed;color:#442319;border-color:#c69a57}
+.letter-card textarea{min-height:135px;resize:vertical}
+.letter-actions{display:flex;gap:10px;margin-top:14px}.letter-actions button{flex:1}
+.close{float:right;padding:7px 12px;background:#771c24}
+@media(max-width:850px){header{align-items:flex-start;flex-direction:column}.brand{font-size:29px}.home-scene{min-height:980px}.home-scene>img{object-position:center}.center-title{top:12px;width:90%}.side-panel{top:auto;bottom:150px;width:43%;min-width:0;padding:12px}.side-panel.left{left:3%}.side-panel.right{right:3%}.side-panel h2{font-size:18px}.side-panel p{font-size:12px}.field input{font-size:13px}.side-panel button{font-size:12px;padding:9px}.bottom-wish{bottom:12px}.tree-stage{height:620px}.stats{font-size:12px;min-width:140px;padding:8px}.tree-hint{font-size:12px;max-width:150px;padding:8px}}
+@media(max-width:520px){.home-scene{min-height:1050px}.side-panel{width:94%;left:3%!important;right:auto!important}.side-panel.left{bottom:420px}.side-panel.right{bottom:155px}.tree-stage{min-height:570px;height:150vw}.tree-stage img{object-position:50% center}.tree-name{top:10px}.stats{top:auto;bottom:10px;left:8px}.tree-hint{top:auto;bottom:10px;right:8px}.tree-top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header>
+<div><div class="brand"><span class="brand-mark">🌳</span><span>Golden Prosperity Tree<div class="tagline">Let your wishes bloom, and your happiness grow... ♥</div></span></div></div>
+<nav><button onclick="go('home')">⌂ Home</button><button onclick="go('create')">★ Create Tree</button><button onclick="go('visit')">⌕ Visit Tree</button><button onclick="go('login')">♟ Login</button></nav>
+</header>
+<main>
+<section id="home" class="page active"><div class="home-scene"><img src="golden-tree-scene.jpg" alt="Golden tree with red envelopes on an island in a moonlit lake">
+<div class="center-title"><h1>Let your wishes grow</h1><p>Share your thoughts, spread happiness, and make your New Year brighter! ♡</p></div>
+<div class="side-panel left"><h2>🍃 Create Your Golden Tree</h2><p>Start a new tree and share your happiness!</p>
+<div class="field"><span>♟</span><input id="homeUser" placeholder="Username"></div><div class="field"><span>🌳</span><input id="homeTree" placeholder="Tree Name"></div><div class="field"><span>🔒</span><input id="homePass" type="password" placeholder="Password"></div><button class="gold" onclick="createFromHome()">🌳 Create Tree ✦</button><div id="homeCreateMsg"></div></div>
+<div class="side-panel right"><h2>🎁 Visit a Tree</h2><p>Find a tree and send your wishes!</p><div class="field"><span>🌳</span><input id="homeVisitTree" placeholder="Tree Name"></div><button class="gold" onclick="visitFromHome()">➤ Explore Tree ✦</button><div id="homeVisitMsg"></div></div>
+<div class="bottom-wish"><strong>Happy New Year!</strong><span>May your dreams come true and your heart be filled with joy. ♥</span></div>
+</div></section>
+<section id="create" class="page"><div class="form-wrap"><h1>Create Your Golden Tree</h1><p>Start your own tree and share your wishes.</p><label>Username</label><input id="createUser" placeholder="Choose a username"><label>Tree Name</label><input id="createTree" placeholder="Choose a unique tree name"><label>Password</label><input id="createPass" type="password" placeholder="Create a password"><button class="gold" onclick="createTree()">🌳 Create Tree</button><div id="createMsg"></div></div></section>
+<section id="visit" class="page"><div class="form-wrap"><h1>Visit a Golden Tree</h1><p>Enter the tree name to see its envelopes and leave a wish.</p><label>Tree Name</label><input id="visitName" placeholder="Enter tree name"><button class="gold" onclick="visitTree()">➤ Visit Tree</button><div id="visitMsg"></div></div></section>
+<section id="login" class="page"><div class="form-wrap"><h1>Welcome Back</h1><p>Enter your account details to open your tree.</p><label>Username</label><input id="loginUser" placeholder="Username"><label>Tree Name</label><input id="loginTree" placeholder="Tree name"><label>Password</label><input id="loginPass" type="password" placeholder="Password"><button class="gold" onclick="login()">Open My Tree</button><div id="loginMsg"></div></div></section>
+<section id="owner" class="page"><div class="tree-page"><div class="tree-top"><h1 id="ownerTitle"></h1><button onclick="logout()">Log out</button></div><div id="ownerTree"></div></div></section>
+<section id="visitor" class="page"><div class="tree-page"><div class="tree-top"><h1 id="visitorTitle"></h1><button onclick="go('home')">Back to Home</button></div><div id="visitorTree"></div></div></section>
+</main><div id="modal"></div>
+<script>
+const KEY='goldenProsperityTree_v3';let activeTree='',visitorTreeName='';
+const fallback=[
+"Happy New Year! May your dreams turn into beautiful achievements.",
+"Happy New Year! May happiness, prosperity and success follow you wherever you go.",
+"Happy New Year! Believe in yourself; wonderful opportunities are waiting for you.",
+"Happy New Year! May this chapter bring you courage, confidence and countless reasons to smile.",
+"Happy New Year! Keep growing, keep learning and keep shining.",
+"Happy New Year! May kindness return to you in unexpected and wonderful ways.",
+"Happy New Year! May each small step lead you towards something meaningful.",
+"Happy New Year! Wishing you a year filled with fresh hope, joyful memories and new discoveries.",
+"Happy New Year! May you find strength in challenges and gratitude in every good moment.",
+"Happy New Year! Let this year remind you how much possibility lives in a fresh beginning."
+];
+const positions=[[29,23],[35,18],[41,25],[47,16],[53,24],[59,18],[65,24],[70,31],[25,34],[32,31],[39,36],[46,32],[53,35],[60,31],[67,37],[74,39],[23,45],[30,43],[37,47],[44,44],[51,47],[58,44],[65,47],[72,49],[28,56],[35,54],[42,58],[49,55],[56,58],[63,55],[70,58],[77,55],[33,66],[41,64],[49,67],[57,64],[65,67],[73,65],[39,73],[48,72],[58,73],[67,72],[19,53],[80,46],[21,38],[78,34],[45,24],[56,25],[31,28],[69,29]];
+function db(){try{return JSON.parse(localStorage.getItem(KEY)||'{"trees":[]}')}catch(e){return {trees:[]}}}function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('modal').innerHTML='';scrollTo(0,0)}
+function createFromHome(){createCore(homeUser.value,homeTree.value,homePass.value,'homeCreateMsg')}
+function createTree(){createCore(document.getElementById('createUser').value,document.getElementById('createTree').value,document.getElementById('createPass').value,'createMsg')}
+function createCore(u,n,p,msg){u=u.trim();n=n.trim();if(!u||!n||!p){document.getElementById(msg).innerHTML='<div class="message">Please complete all three fields.</div>';return}let d=db();if(d.trees.some(t=>t.username.toLowerCase()===u.toLowerCase())){document.getElementById(msg).innerHTML='<div class="message">This username is already in use. Please choose another.</div>';return}if(d.trees.some(t=>t.name.toLowerCase()===n.toLowerCase())){document.getElementById(msg).innerHTML='<div class="message">This tree name is already in use. Please choose another.</div>';return}let t={username:u,name:n,password:p,envelopes:Array.from({length:50},(_,i)=>({id:i+1,letter:null,opened:false}))};d.trees.push(t);save(d);activeTree=n;document.getElementById('ownerTitle').textContent=n;render('ownerTree',t,'owner');go('owner')}
+function visitFromHome(){visitorTreeName=homeVisitTree.value.trim();openVisitor(visitorTreeName,'homeVisitMsg')}
+function visitTree(){visitorTreeName=visitName.value.trim();openVisitor(visitorTreeName,'visitMsg')}
+function openVisitor(n,msg){let t=db().trees.find(x=>x.name.toLowerCase()===n.toLowerCase());if(!t){document.getElementById(msg).innerHTML='<div class="message">We could not find that tree. Check the tree name and try again.</div>';return}visitorTreeName=t.name;document.getElementById('visitorTitle').textContent=t.name;render('visitorTree',t,'visitor');go('visitor')}
+function login(){let t=db().trees.find(x=>x.username===loginUser.value.trim()&&x.name===loginTree.value.trim()&&x.password===loginPass.value);if(!t){loginMsg.innerHTML='<div class="message">Those details do not match a tree account.</div>';return}activeTree=t.name;ownerTitle.textContent=t.name;render('ownerTree',t,'owner');go('owner')}
+function render(target,t,mode){let count=t.envelopes.filter(e=>e.letter).length,opened=t.envelopes.filter(e=>e.opened).length;let h=`<div class="tree-stage"><img src="golden-tree-scene.jpg" alt="Golden prosperity tree covered with red envelopes"><div class="tree-name">${safe(t.name)}</div><div class="stats">✉ Total Envelopes: ${t.envelopes.length}<br>✉ Wishes Received: ${count}<br>✧ Opened: ${opened}<br>✧ Pending: ${t.envelopes.length-opened}</div><div class="tree-hint">${mode==='owner'?'Click an envelope to open a wish after the reveal.':'Click an available red envelope to place your wish.'}</div>`;
+t.envelopes.forEach((e,i)=>{let p=positions[i%positions.length];h+=`<button class="envelope ${e.letter?'used':''}" style="left:${p[0]}%;top:${p[1]}%" title="Envelope ${e.id}" aria-label="Envelope ${e.id}" onclick="envelopeClick(${e.id},'${mode}')">${e.letter?'✦':'福'}</button>`});h+='</div>';document.getElementById(target).innerHTML=h}
+function envelopeClick(id,mode){let name=mode==='owner'?activeTree:visitorTreeName,t=db().trees.find(x=>x.name===name),e=t.envelopes.find(x=>x.id===id);if(mode==='visitor'){if(e.letter){showMessage('Envelope already chosen','This envelope already contains a wish. Please choose another red envelope.');return}showWishForm(id);return}if(Date.now()<new Date('2026-12-31T06:00:00+05:30').getTime()){showMessage('Your wishes are waiting','The envelopes will be ready to open at the reveal time.');return}let msg=e.letter?`From: ${e.letter.name}\n\n${e.letter.text}`:fallback[(id-1)%fallback.length];e.opened=true;updateTree(t);render('ownerTree',t,'owner');showMessage(e.letter?'A wish for you':'A New Year blessing',msg)}
+function showWishForm(id){document.getElementById('modal').innerHTML=`<div class="overlay"><div class="letter-card"><button class="close" onclick="closeModal()">Close</button><h2>Place Your Wish</h2><p>Your words will be tucked into this red envelope.</p><label for="wishName">Your Name</label><input id="wishName" type="text" placeholder="Enter your name" maxlength="60"><label for="wishMessage">Your Message</label><textarea id="wishMessage" maxlength="12000" placeholder="Write your New Year wish here (up to 1,000 words)..."></textarea><div class="letter-actions"><button class="gold" onclick="submitWish(${id})">Place My Wish</button><button onclick="closeModal()">Cancel</button></div><div id="wishError"></div></div></div>`}
+function submitWish(id){let n=document.getElementById('wishName').value.trim(),m=document.getElementById('wishMessage').value.trim();if(!n||!m){wishError.innerHTML='<div class="message">Please enter both your name and your message.</div>';return}if(m.split(/\s+/).length>1000){wishError.innerHTML='<div class="message">Please keep your message within 1,000 words.</div>';return}let d=db(),t=d.trees.find(x=>x.name===visitorTreeName),e=t.envelopes.find(x=>x.id===id);if(e.letter){wishError.innerHTML='<div class="message">This envelope has just been selected. Please choose another.</div>';return}e.letter={name:n,text:m};save(d);closeModal();render('visitorTree',t,'visitor');showMessage('Your wish has been placed!','Thank you for sharing your happiness with this tree.')}
+function updateTree(t){let d=db(),i=d.trees.findIndex(x=>x.name===t.name);d.trees[i]=t;save(d)}
+function showMessage(title,msg){document.getElementById('modal').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="letter-card"><button class="close" onclick="closeModal()">Close</button><h2>${safe(title)}</h2><p style="white-space:pre-wrap;line-height:1.65">${safe(msg)}</p></div></div>`}
+function closeModal(){document.getElementById('modal').innerHTML=''}function logout(){activeTree='';go('home')}function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
